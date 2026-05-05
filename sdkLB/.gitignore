@@ -1,0 +1,18 @@
+# Binaries
+load_client
+load_client_batch
+load_client_dynamic
+
+# Generated Proto files
+proto_gen/
+
+# Certs (optional, but good to keep out of public repos)
+certs/
+*.crt
+*.key
+*.pem
+
+# Object files
+*.o
+*.so
+*.a

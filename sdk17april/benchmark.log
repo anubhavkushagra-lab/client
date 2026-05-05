@@ -1,0 +1,7 @@
+Creating client with 128 connection pool... (rr_channel atomic mode)
+[Client] Topology change! 8 nodes available.
+Starting Single benchmark for 15s with 4000 threads...
+--------------------------------------
+Total Successful Ops: 217859
+Throughput: 14326 TPS
+--------------------------------------

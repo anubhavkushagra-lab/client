@@ -1,0 +1,6 @@
+build/
+jwt-cpp/
+dist/*.tar.gz
+*.o
+*.d
+certs/

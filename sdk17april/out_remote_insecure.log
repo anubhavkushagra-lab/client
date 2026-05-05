@@ -1,0 +1,5 @@
+Creating client with 128 connection pool...
+[Client] Using insecure credentials
+[Client] Attempting login to 192.168.0.84:50063
+[Client] Login RPC explicitly failed: failed to connect to all addresses; last error: UNAVAILABLE: ipv4:192.168.0.84:50063: Socket closed
+Connect failed

@@ -1,0 +1,192 @@
+---
+# ─── God Node: 1 Storage + 8 API containers in one pod sharing /tmp (Unix socket) ───
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kv-god-node
+  labels:
+    app: kv-god-node
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kv-god-node
+  template:
+    metadata:
+      labels:
+        app: kv-god-node
+    spec:
+      volumes:
+        - name: shared-tmp
+          emptyDir:
+            medium: Memory  # Use RAM for the Unix socket — zero-copy IPC
+        - name: rocksdb-data
+          emptyDir: {}     # Ephemeral DB (replace with PVC for persistence)
+
+      containers:
+        # ── Storage (God DB) ──────────────────────────────────────────────────
+        - name: storage
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./storage_node"]
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+            - name: rocksdb-data
+              mountPath: /tmp/kv_god_db
+
+        # ── API Node 0 ────────────────────────────────────────────────────────
+        - name: api-0
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50051"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50051
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 1 ────────────────────────────────────────────────────────
+        - name: api-1
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50052"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50052
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 2 ────────────────────────────────────────────────────────
+        - name: api-2
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50053"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50053
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 3 ────────────────────────────────────────────────────────
+        - name: api-3
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50054"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50054
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 4 ────────────────────────────────────────────────────────
+        - name: api-4
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50055"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50055
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 5 ────────────────────────────────────────────────────────
+        - name: api-5
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50056"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50056
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 6 ────────────────────────────────────────────────────────
+        - name: api-6
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50057"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50057
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+        # ── API Node 7 ────────────────────────────────────────────────────────
+        - name: api-7
+          image: kv-production7:latest
+          imagePullPolicy: Never
+          command: ["./api_node", "50058"]
+          env:
+            - name: KV_PEER_ENDPOINTS
+              value: "192.168.0.84:50051,192.168.0.84:50052,192.168.0.84:50053,192.168.0.84:50054,192.168.0.84:50055,192.168.0.84:50056,192.168.0.84:50057,192.168.0.84:50058"
+          ports:
+            - containerPort: 50058
+          volumeMounts:
+            - name: shared-tmp
+              mountPath: /tmp
+
+---
+# ─── NodePort Service — exposes all 8 API ports externally ───────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: kv-god-public
+spec:
+  type: NodePort
+  selector:
+    app: kv-god-node
+  ports:
+    - name: api-0
+      port: 50051
+      targetPort: 50051
+      nodePort: 30051
+    - name: api-1
+      port: 50052
+      targetPort: 50052
+      nodePort: 30052
+    - name: api-2
+      port: 50053
+      targetPort: 50053
+      nodePort: 30053
+    - name: api-3
+      port: 50054
+      targetPort: 50054
+      nodePort: 30054
+    - name: api-4
+      port: 50055
+      targetPort: 50055
+      nodePort: 30055
+    - name: api-5
+      port: 50056
+      targetPort: 50056
+      nodePort: 30056
+    - name: api-6
+      port: 50057
+      targetPort: 50057
+      nodePort: 30057
+    - name: api-7
+      port: 50058
+      targetPort: 50058
+      nodePort: 30058
