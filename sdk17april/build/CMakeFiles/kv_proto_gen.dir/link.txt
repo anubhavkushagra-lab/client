@@ -1,2 +1,0 @@
-/usr/bin/ar qc libkv_proto_gen.a CMakeFiles/kv_proto_gen.dir/generated/kv.pb.cc.o CMakeFiles/kv_proto_gen.dir/generated/discovery.pb.cc.o CMakeFiles/kv_proto_gen.dir/generated/kv.grpc.pb.cc.o CMakeFiles/kv_proto_gen.dir/generated/discovery.grpc.pb.cc.o
-/usr/bin/ranlib libkv_proto_gen.a

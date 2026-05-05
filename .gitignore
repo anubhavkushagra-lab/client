@@ -1,0 +1,8 @@
+build/
+*.o
+*.a
+*.so
+bin/
+.DS_Store
+node_modules/
+dist/
